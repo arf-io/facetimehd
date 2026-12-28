@@ -11,5 +11,8 @@ kmod
 # checkpatch.pl
 perl
 
+# The checks of the patch (arf/tests)
+python
+
 # Finding the upstream tag that the patches are on
 git

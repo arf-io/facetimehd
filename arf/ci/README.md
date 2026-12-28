@@ -23,6 +23,7 @@ names that commit instead.
 
 | result | what it is |
 | ------ | ---------- |
+| `patch checks against linux`, `patch checks against linux-lts` | the checks of [arf/tests](../tests/README.md), with the count that passed; they run before the builds |
 | `build against linux`, `build against linux-lts` | the module, out of tree, with compiler warnings as errors (`KCFLAGS=-Werror`); a warning of `modpost` fails it too |
 | `modinfo for linux`, `modinfo for linux-lts` | `modinfo` reads the built module, and its `vermagic` is that of the kernel it was built for |
 | `checkpatch` | the kernel's `scripts/checkpatch.pl`, from the headers package, on everything that differs from the upstream tag apart from the fork's own files |
@@ -39,4 +40,5 @@ package is listed as `not run` and fails the run. A package that only provides t
 
 - **Loading the module and the camera.** Both need the hardware. The summary says so every time, and a
   passing run does not say that the camera works.
-- A test of the patch. There is none.
+- A test of the patch's behaviour when it runs. The checks of [arf/tests](../tests/README.md) read the
+  source and compile it; none of them loads the module.

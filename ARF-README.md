@@ -64,9 +64,12 @@ Where debugfs is allowed, the driver behaves as upstream's does.
   `linux` and `linux-lts` kernels, with compiler warnings as errors, checks the module's information
   and runs the kernel's `checkpatch.pl` on the patch. What it runs is described in
   [arf/ci/README.md](arf/ci/README.md).
-- **There is no test.** Nothing loads the module or checks the behaviour with debugfs refused or
+- It runs the distribution's [checks of the patch](arf/tests/README.md) against both kernels' headers:
+  they read in `fthd_drv.c` that a debugfs failure does not fail the probe, and compile the files the
+  package installs.
+- **No test runs the driver.** Nothing loads the module or checks the behaviour with debugfs refused or
   allowed. The camera needs the hardware, which GitHub's runners do not have. A passing build says
-  that the code compiles, not that the camera works.
+  that the code compiles and reads as described, not that the camera works.
 - This repository holds no record of a run of the patched driver on a camera.
 
 ## Lines, releases and tags

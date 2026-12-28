@@ -10,6 +10,7 @@
 # patches are on; ARF_BASE=<commit> names it instead.
 #
 # Exit status 0 means that every build and check above was made and passed.
+# The checks of the patch in arf/tests run before the builds.
 # Style findings of checkpatch are reported and do not fail the run. Loading the
 # module and the camera are never run here; the summary says so.
 
@@ -84,19 +85,44 @@ headers_of () {
   [[ $(pacman -Qq "$1-headers" 2>/dev/null) == "$1-headers" ]] && pacman -Qlq "$1-headers"
 }
 
+# kdir_of KERNEL: the build folder that the package KERNEL-headers has, if it has just one.
+kdir_of () {
+  local files
+  local -a dirs
+  files=$(headers_of "$1") || return 1
+  mapfile -t dirs < <(sed -n 's|^\(/usr/lib/modules/[^/]*/build\)/Makefile$|\1|p' <<< "$files")
+  ((${#dirs[@]} == 1)) && printf '%s\n' "${dirs[0]}"
+}
+
+# patch_checks KERNEL: arf/tests, compiling for the headers of that kernel package.
+# Its last line counts what passed; without that line it did not finish.
+patch_checks () {
+  local pkg=$1 name="patch checks against $1" kdir log status=0 total
+  if ! kdir=$(kdir_of "$pkg"); then
+    record 'not run' "$name" "$pkg-headers is not installed"
+    return
+  fi
+
+  echo "== Patch checks against $pkg"
+  log=$out/logs/checks-$pkg.log
+  python3 -B arf/tests/test_distribution.py "$root" "$kdir" 2>&1 | tee "$log" || status=$?
+  total=$(sed -n 's|^\([0-9]*/[0-9]*\) passed$|\1|p' "$log")
+  if ((status == 0)) && [[ -n $total ]]; then
+    record passed "$name" "$total"
+  else
+    record FAILED "$name" "${total:-it did not finish, status $status}"
+  fi
+}
+
 # build_for PACKAGE: the module against the headers of that kernel package.
 build_for () {
-  local pkg=$1 files kdir release src log module vermagic
-  local -a dirs
+  local pkg=$1 kdir release src log module vermagic
 
-  files=$(headers_of "$pkg") || files=
-  mapfile -t dirs < <(sed -n 's|^\(/usr/lib/modules/[^/]*/build\)/Makefile$|\1|p' <<< "$files")
-  if ((${#dirs[@]} != 1)); then
+  if ! kdir=$(kdir_of "$pkg"); then
     record 'not run' "build against $pkg" "$pkg-headers is not installed"
     record 'not run' "modinfo for $pkg" 'no module'
     return
   fi
-  kdir=${dirs[0]}
   release=${kdir#/usr/lib/modules/}
   release=${release%/build}
 
@@ -197,6 +223,9 @@ check_style () {
   fi
 }
 
+for pkg in "${kernels[@]}"; do
+  patch_checks "$pkg"
+done
 for pkg in "${kernels[@]}"; do
   build_for "$pkg"
 done

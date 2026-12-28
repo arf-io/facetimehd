@@ -71,7 +71,8 @@ kernel has debugfs switched off, `-ENODEV` where it is built without it, or anot
 
 How to check. Read the probe and `fthd_debugfs_init()` at the new tag and follow every path from a
 debugfs call to the probe's return value, including calls that upstream has added elsewhere. Read the
-removal path for points 4 and 5. There is no test, and the build job cannot load the module, so say in
+removal path for points 4 and 5. The checks of [arf/tests](arf/tests/README.md) only read the source
+and compile it, and the build job cannot load the module, so say in
 the note that the behaviour was checked by reading only, unless you ran it on the hardware. On a Mac
 with the camera, the kernel command line `debugfs=off` makes debugfs refused.
 
@@ -132,8 +133,11 @@ person.
 
 ## Tests
 
-- Upstream has no tests and the fork adds none. Build with `arf/ci/build.sh` (see
-  [arf/ci/README.md](arf/ci/README.md)) and say which results it listed.
+- Upstream has no tests. The fork has the distribution's checks of the patch, in `arf/tests/` (see
+  [arf/tests/README.md](arf/tests/README.md)). Build with `arf/ci/build.sh`, which runs them (see
+  [arf/ci/README.md](arf/ci/README.md)), and say which results it listed.
+- Two of those checks match the text of the probe. If the adapted code is right and no longer matches,
+  change the check in the same series of fork files and say why; do not remove what it protects.
 - A result that is "not run" has not passed. Report it as not run.
 - A passing build does not show that the patch's function holds: check it as described above.
 
