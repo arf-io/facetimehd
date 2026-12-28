@@ -1,0 +1,16 @@
+[fork]
+name = "facetimehd"
+[upstream]
+url = "https://github.com/patjak/facetimehd.git"
+tags = '^\d+(\.\d+)+$'
+series = '^(\d+)\.'
+[lines]
+main = "main"
+next = "next"
+[identity]
+name = "Damien Heiser"
+email = "dc@arf.io"
+[owned]
+paths = ["ARF-README.md", "arf/", ".github/README.md", ".github/workflows/arf-*.yml"]
+[release.first_build]
+"0.7.2" = 2
