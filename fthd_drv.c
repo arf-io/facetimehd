@@ -496,12 +496,10 @@ static int fthd_pci_probe(struct pci_dev *pdev,
 	if (ret)
 		goto fail_firmware;
 
-	ret = fthd_debugfs_init(dev_priv);
-	if (ret)
-		goto fail_v4l2;
+	/* for developers only, and refused by hardened kernels */
+	if (fthd_debugfs_init(dev_priv))
+		dev_info(&pdev->dev, "no debugfs; the camera works without it\n");
 	return 0;
-fail_v4l2:
-	fthd_v4l2_unregister(dev_priv);
 fail_firmware:
 	fthd_stop_firmware(dev_priv);
 fail_hw:

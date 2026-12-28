@@ -119,3 +119,4 @@ agent then adapts the series and hands it back in. The rules for that are in [AG
 Newest first. The entries are written by `arf-forks` at each release.
 
 <!-- arf:changelog -->
+- **0.7.2-arf-2** (2026-12-28): upstream 0.7.2; 1 patch
