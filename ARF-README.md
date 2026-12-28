@@ -81,16 +81,19 @@ Upstream has one line of releases, with tags such as `0.7.0.3` and `0.7.2`. The 
 series and every new `0.x` tag goes to `main`; a tag whose first number differs (`1.0`) would go to
 `next`, until a person moves `main` to it.
 
-A *release* of the fork is a tag `<upstream tag>-arf-<build>`, for example `0.7.2-arf-2`. Its commit
-has two parents: first the line's previous head, second the upstream tag with the patch commits
-replayed on it (the *series*). Its content is upstream's tag, plus the patches, plus the fork's own
-files. A line therefore only moves forward (fast-forward) and is never force-pushed.
+A *release* of the fork is a tag `<upstream tag>-arf-<build>`, for example `0.7.2-arf-2`, that a
+line's history bears out: its commit is on the line's first-parent chain and has two parents: first
+the line's previous head, second the upstream tag with the patch commits replayed on it (the
+*series*). Its content is upstream's tag, plus the patches, plus the fork's own files. A line
+therefore only moves forward (fast-forward) and is never force-pushed. A tag of that form that the
+history does not bear out is a *stray* and releases nothing (the program's model says how it tells).
 
 Release `0.7.2-arf-<N>` is the distribution's package `facetimehd-dkms` version `0.7.2-<N>`. The first
 build number for 0.7.2 is 2, because the package was at release 1.1 when the fork began to number
 releases.
 
-The fork's own files are `ARF-README.md`, `AGENTS.md`, everything under `arf/`, `.github/README.md`
+The fork's own files are `ARF-README.md`, the fork's agents file (`AGENTS.md`, or `AGENTS-override.md`
+once upstream has an `AGENTS.md` of its own), everything under `arf/`, `.github/README.md`
 and `.github/workflows/arf-*.yml`. They live on the line itself and are never part of the series.
 
 `master` is upstream's default branch, kept as upstream's: nothing of the fork is committed to it, and
