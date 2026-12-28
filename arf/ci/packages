@@ -1,0 +1,15 @@
+# Arch packages needed to build this fork's module; one per line.
+# `arf/ci/build.sh --deps` prints them. base-devel is assumed.
+
+# The kernels the module is built against. Their scripts/checkpatch.pl is used too.
+linux-headers
+linux-lts-headers
+
+# modinfo
+kmod
+
+# checkpatch.pl
+perl
+
+# Finding the upstream tag that the patches are on
+git
