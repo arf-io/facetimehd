@@ -72,6 +72,20 @@ Where debugfs is allowed, the driver behaves as upstream's does.
   that the code compiles and reads as described, not that the camera works.
 - This repository holds no record of a run of the patched driver on a camera.
 
+## How a new upstream tag is taken
+
+The workflow [arf take upstream](.github/workflows/arf-take-upstream.yml) looks for a new upstream tag
+every day, and can be started by hand, also for one named tag. It replays the patch on the tag with
+[arf-forks](https://github.com/arf-io/arf-forks), runs the build job's script on the result, and
+publishes the release `<tag>-arf-<N>` when all of that passed. When a step fails, nothing is published
+and the run fails; its artifact `arf-result` says which step it was, and [AGENTS.md](AGENTS.md) says how
+the patch is adapted then.
+
+The job that publishes runs nothing of this repository: it makes the release commit again from the same
+tag and date, and publishes it only when it is the very commit that was built. The file is the same in
+every Arf! Arch! fork and comes from the program's repository (`fork/arf-take-upstream.yml`); here it has
+its time of day and the release of the program filled in.
+
 ## Lines, releases and tags
 
 The fork has two *lines* (long-lived branches):
